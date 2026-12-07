@@ -9,7 +9,6 @@ import { formatDate } from '@/lib/format';
 
 export const metadata = {
   alternates: canonicalFor('/'),
-  title: 'Home',
   description:
     'Sofyan Eka Febriyanto — software developer (Laravel, Flutter, Go). Backend APIs, mobile apps, and self-hosted systems.'
 };
