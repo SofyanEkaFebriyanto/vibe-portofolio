@@ -1,0 +1,16 @@
+title: "Question: "
+body:
+  - type: textarea
+    attributes:
+      label: Your question
+      description: Ask about the stack, self-hosting setup, a note, or how something in this repo works.
+      placeholder: Write the question as specifically as you can.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What you tried
+      description: Commands run, docs read, errors seen. Skip this if the question is conceptual.
+      placeholder: For example, npm run build failed with...
+    validations:
+      required: false

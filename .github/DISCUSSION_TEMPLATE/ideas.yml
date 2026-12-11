@@ -1,0 +1,23 @@
+title: "Idea: "
+body:
+  - type: textarea
+    attributes:
+      label: The idea
+      description: One or two sentences on what you want to build or change.
+      placeholder: For example, add a search box to the notes list.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Why it matters
+      description: Who this helps and what it makes easier.
+      placeholder: Readers with many notes to scan through would benefit because...
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Rough shape
+      description: Optional. Files or pages you think it touches, or a sketch of how it would work.
+      placeholder: Guesses are fine.
+    validations:
+      required: false

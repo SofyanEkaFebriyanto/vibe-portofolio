@@ -46,14 +46,14 @@ export default function AboutPage() {
         <p className="text-sm uppercase tracking-[0.3em] text-muted">About</p>
         <h1 className="font-heading text-3xl md:text-4xl">About</h1>
         <p className="text-lg text-muted">
-          I'm Sofyan. I'm currently in vocational school, but since 2024 I've been following
+          I&apos;m Sofyan. I&apos;m currently in vocational school, but since 2024 I&apos;ve been following
           one consistent pattern: learn fast, build output, then refine the foundation so it
           can be used long-term.
         </p>
         <p className="text-lg text-muted">
           I initially explored areas around digital business and money: AI, marketing,
-          e-commerce, analytics. It didn't take long to realize that theory alone doesn't move
-          the needle. That's when I started looking for environments that forced me to build
+          e-commerce, analytics. It didn&apos;t take long to realize that theory alone doesn&apos;t move
+          the needle. That&apos;s when I started looking for environments that forced me to build
           systems and make real decisions.
         </p>
         <p className="text-lg text-muted">
@@ -85,7 +85,7 @@ export default function AboutPage() {
           things that actually matter.
         </p>
         <p className="text-lg text-muted">
-          If you want to see what I'm working on, check the Projects and Notes sections.
+          If you want to see what I&apos;m working on, check the Projects and Notes sections.
         </p>
         <p className="text-sm italic text-muted">I prefer quiet progress over loud intentions.</p>
       </section>

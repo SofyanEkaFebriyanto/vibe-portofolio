@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions
+    url: https://github.com/SofyanEkaFebriyanto/vibe-portofolio/discussions
+    about: Questions, ideas, and general chat. Bugs belong in Issues so they stay trackable.
+  - name: Website contact page
+    url: https://sefy.my.id/contact/
+    about: Project inquiries and anything that is not a bug or a feature request for this repo.
