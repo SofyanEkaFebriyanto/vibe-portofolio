@@ -4,7 +4,7 @@ import { canonicalFor } from '@/lib/seo';
 export const metadata = {
   alternates: canonicalFor('/resume'),
   title: 'Resume',
-  description: 'A short resume snapshot for Sofyan Eka Febriyanto.'
+  description: 'Resume Sofyan Eka Febriyanto, developer Laravel dan Flutter.'
 };
 
 export default function ResumePage() {
@@ -12,54 +12,78 @@ export default function ResumePage() {
     <div className="container-page space-y-12 py-16">
       <section className="max-w-2xl space-y-4">
         <p className="text-sm uppercase tracking-[0.3em] text-muted">Resume</p>
-        <h1 className="font-heading text-3xl md:text-4xl">A short, readable snapshot.</h1>
+        <h1 className="font-heading text-3xl md:text-4xl">Sofyan Eka Febriyanto</h1>
         <p className="text-lg text-muted">
-          I keep this page updated with the essentials. If you need the PDF, grab it below.
+          Developer Laravel dan Flutter. Building with Code, Thinking with Data. CV lengkapnya
+          bisa diunduh di bawah, versi Bahasa Indonesia untuk lamaran kerja dan versi Bahasa
+          Inggris untuk klien freelance.
         </p>
-        <Link href="/resume.pdf" className="text-sm font-semibold text-accent">
-          Download PDF
-        </Link>
+        <div className="flex flex-wrap gap-6">
+          <Link href="/resume.pdf" className="text-sm font-semibold text-accent">
+            Unduh CV Bahasa Indonesia
+          </Link>
+          <Link href="/resume-en.pdf" className="text-sm font-semibold text-accent">
+            Download CV in English
+          </Link>
+        </div>
       </section>
 
       <section className="grid gap-8 md:grid-cols-2">
         <div className="card space-y-4">
-          <h2 className="font-heading text-2xl">Experience</h2>
+          <h2 className="font-heading text-2xl">Pengalaman dan project</h2>
           <div className="space-y-3 text-sm text-muted">
             <div>
-              <p className="font-semibold text-text">Automation Intern</p>
-              <p>2025 - Built scripts to reduce manual reporting and improve QA checks.</p>
+              <p className="font-semibold text-text">MDA Partner</p>
+              <p>Revamp landing page Next.js, React, Tailwind, dan Prisma sesuai Figma.</p>
             </div>
             <div>
-              <p className="font-semibold text-text">Data Assistant</p>
-              <p>2024 - Maintained dashboards and documented data processes.</p>
+              <p className="font-semibold text-text">Kenfa</p>
+              <p>E-commerce WordPress WooCommerce dan sistem reseller Laravel.</p>
+            </div>
+            <div>
+              <p className="font-semibold text-text">Noir Company</p>
+              <p>Sistem 18 divisi AI otonom berbasis Python, live di company.noirstudio.web.id.</p>
+            </div>
+            <div>
+              <p className="font-semibold text-text">Kantor AI v3</p>
+              <p>Produk tim AI untuk kreator dan agensi, live di sefy.my.id/kantorv3.</p>
             </div>
           </div>
         </div>
         <div className="card space-y-4">
-          <h2 className="font-heading text-2xl">Education</h2>
+          <h2 className="font-heading text-2xl">Kontak</h2>
           <div className="space-y-3 text-sm text-muted">
-            <div>
-              <p className="font-semibold text-text">Computer Science Student</p>
-              <p>Focus on software engineering, automation, and data systems.</p>
-            </div>
-            <div>
-              <p className="font-semibold text-text">Self-directed learning</p>
-              <p>Consistent practice through projects, notes, and peer feedback.</p>
-            </div>
+            <p>GitHub: SofyanEkaFebriyanto</p>
+            <p>Portofolio: sefy.my.id dan sofyan.bond</p>
+            <p>Instagram: @fya.n9</p>
+            <p>Baleendah, Bandung, Indonesia</p>
           </div>
         </div>
       </section>
 
       <section className="card space-y-4">
-        <h2 className="font-heading text-2xl">Core skills</h2>
+        <h2 className="font-heading text-2xl">Keahlian</h2>
         <div className="flex flex-wrap gap-3">
-          {['TypeScript', 'Next.js', 'Python', 'SQL', 'Data visualization', 'Automation'].map(
-            (skill) => (
-              <span key={skill} className="tag">
-                {skill}
-              </span>
-            )
-          )}
+          {[
+            'Laravel',
+            'Flutter',
+            'Go',
+            'React',
+            'Next.js',
+            'Python',
+            'MySQL',
+            'SQLite',
+            'REST API',
+            'Git',
+            'Docker',
+            'Cloudflare',
+            'Tailscale',
+            'Linux'
+          ].map((skill) => (
+            <span key={skill} className="tag">
+              {skill}
+            </span>
+          ))}
         </div>
       </section>
     </div>
