@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { canonicalFor } from '@/lib/seo';
 import { CopyEmailButton } from '@/components/CopyEmailButton';
+import { ArrowUpRightIcon } from '@/components/icons';
 
 export const metadata = {
   alternates: canonicalFor('/contact'),
@@ -14,9 +15,8 @@ export default function ContactPage() {
   return (
     <div className="container-page space-y-16 py-16">
       <section className="max-w-2xl space-y-4">
-        <p className="text-sm uppercase tracking-[0.3em] text-muted">Contact</p>
-        <h1 className="font-heading text-3xl md:text-4xl">If it&apos;s useful, I&apos;m in.</h1>
-        <p className="text-lg text-muted">
+        <h1 className="font-heading text-4xl tracking-tight md:text-5xl">If it&apos;s useful, I&apos;m in.</h1>
+        <p className="text-lg leading-relaxed text-muted">
           If you want to collaborate or exchange ideas, reach out.
         </p>
       </section>
@@ -36,8 +36,9 @@ export default function ContactPage() {
               id="name"
               name="name"
               type="text"
+              autoComplete="name"
               required
-              className="mt-2 w-full rounded-xl border border-border bg-bg px-4 py-3 text-sm focus:border-accent focus:outline-none"
+              className="input mt-2"
             />
           </div>
           <div>
@@ -48,8 +49,10 @@ export default function ContactPage() {
               id="email"
               name="email"
               type="email"
+              inputMode="email"
+              autoComplete="email"
               required
-              className="mt-2 w-full rounded-xl border border-border bg-bg px-4 py-3 text-sm focus:border-accent focus:outline-none"
+              className="input mt-2"
             />
           </div>
           <div>
@@ -61,35 +64,38 @@ export default function ContactPage() {
               name="message"
               required
               rows={5}
-              className="mt-2 w-full rounded-xl border border-border bg-bg px-4 py-3 text-sm focus:border-accent focus:outline-none"
+              className="input mt-2"
             />
           </div>
-          <button
-            type="submit"
-            className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110"
-          >
-            Send
+          <button type="submit" className="btn-primary">
+            Send message
           </button>
         </form>
 
         <aside className="space-y-6">
           <div className="card space-y-4">
             <p className="text-sm text-muted">Direct email</p>
-            <p className="text-lg font-semibold text-text">{email}</p>
+            <p className="break-all text-lg font-semibold">{email}</p>
             <CopyEmailButton email={email} />
           </div>
           <div className="card space-y-4">
             <p className="text-sm text-muted">Social</p>
-            <div className="flex flex-col gap-3 text-sm">
-              <Link href="https://github.com/SofyanEkaFebriyanto" className="text-accent">
-                GitHub
-              </Link>
-              <Link href="https://linkedin.com/in/sofyan-eka-febriyanto" className="text-accent">
-                LinkedIn
-              </Link>
-              <Link href="https://x.com/SofyanEkaFebriyanto" className="text-accent">
-                X
-              </Link>
+            <div className="flex flex-col text-sm">
+              {[
+                { label: 'GitHub', href: 'https://github.com/SofyanEkaFebriyanto' },
+                { label: 'LinkedIn', href: 'https://linkedin.com/in/sofyan-eka-febriyanto' },
+                { label: 'X', href: 'https://x.com/SofyanEkaFebriyanto' }
+              ].map((social) => (
+                <Link
+                  key={social.label}
+                  href={social.href}
+                  className="inline-flex min-h-11 items-center gap-1.5 font-semibold transition duration-fast ease-expo hover:text-accent"
+                  style={{ color: 'hsl(var(--info))' }}
+                >
+                  {social.label}
+                  <ArrowUpRightIcon className="h-4 w-4" />
+                </Link>
+              ))}
             </div>
           </div>
         </aside>

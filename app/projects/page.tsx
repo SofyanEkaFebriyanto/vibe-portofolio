@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { projects } from '@/data/projects';
 import { ProjectCard } from '@/components/ProjectCard';
+import { ArrowRightIcon, ArrowUpRightIcon } from '@/components/icons';
 
 import { canonicalFor } from '@/lib/seo';
 export const metadata = {
@@ -17,18 +18,16 @@ export default function ProjectsPage() {
   return (
     <div className="container-page space-y-16 py-16">
       <section className="max-w-2xl space-y-4">
-        <p className="text-sm uppercase tracking-[0.3em] text-muted">Projects</p>
-        <h1 className="font-heading text-3xl md:text-4xl">Focused builds with clear outcomes.</h1>
-        <p className="text-lg text-muted">
+        <h1 className="font-heading text-4xl tracking-tight md:text-5xl">Focused builds with clear outcomes.</h1>
+        <p className="text-lg leading-relaxed text-muted">
           I care about reliability, measurable impact, and systems that stay useful.
         </p>
       </section>
 
-      <section className="card grid gap-8 md:grid-cols-[1.1fr_0.9fr]">
-        <div className="space-y-4">
-          <p className="text-xs uppercase tracking-[0.2em] text-muted">Featured</p>
-          <h2 className="font-heading text-3xl">{featured.title}</h2>
-          <p className="text-sm text-muted">{featured.summary}</p>
+      <section className="grid gap-8 rounded-panel border border-border bg-card p-6 md:grid-cols-[1.1fr_0.9fr] md:p-10">
+        <div className="space-y-5">
+          <h2 className="font-heading text-3xl tracking-tight md:text-4xl">{featured.title}</h2>
+          <p className="max-w-[55ch] leading-relaxed text-muted">{featured.summary}</p>
           <div className="flex flex-wrap gap-2">
             {featured.stack.map((item) => (
               <span key={item} className="tag">
@@ -36,11 +35,12 @@ export default function ProjectsPage() {
               </span>
             ))}
           </div>
-          <Link href="#featured-case-study" className="text-sm font-semibold text-accent">
-            Read full case study
+          <Link href="#featured-case-study" className="link-arrow">
+            Read the case study
+            <ArrowRightIcon className="h-4 w-4" />
           </Link>
         </div>
-        <div className="overflow-hidden rounded-2xl border border-border bg-bg">
+        <div className="overflow-hidden rounded-panel border border-border bg-bg">
           <Image
             src={featured.image}
             alt={featured.title}
@@ -60,8 +60,7 @@ export default function ProjectsPage() {
 
       <section id="featured-case-study" className="card space-y-8">
         <div className="space-y-3">
-          <p className="text-xs uppercase tracking-[0.2em] text-muted">Case study</p>
-          <h2 className="font-heading text-3xl">{featured.title}</h2>
+          <h2 className="font-heading text-3xl tracking-tight">Case study: {featured.title}</h2>
           <p className="text-sm text-muted">{featured.summary}</p>
         </div>
         <div className="grid gap-4 text-sm text-muted md:grid-cols-2">
@@ -99,9 +98,11 @@ export default function ProjectsPage() {
               <Link
                 key={`${link.label}-${index}`}
                 href={link.href}
-                className="text-accent hover:underline"
+                className="link-arrow"
+                style={{ color: 'hsl(var(--info))' }}
               >
                 {link.label}
+                <ArrowUpRightIcon className="h-4 w-4" />
               </Link>
             ) : (
               <span key={`${link.label}-${index}`} className="text-muted">

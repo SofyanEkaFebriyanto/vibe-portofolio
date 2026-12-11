@@ -3,63 +3,143 @@
 @tailwind utilities;
 
 :root {
-  --bg: 38 34% 98%;
-  --text: 222 30% 12%;
-  --muted: 217 16% 45%;
-  --accent: 199 67% 38%;
-  --card: 38 35% 96%;
-  --border: 215 19% 85%;
+  color-scheme: light;
+  --bg: 40 24% 97%;
+  --surface: 0 0% 100%;
+  --card: 42 22% 95%;
+  --text: 222 28% 11%;
+  --muted: 222 14% 40%;
+  --accent: 258 78% 52%;
+  --accent-text: 0 0% 100%;
+  --border: 220 15% 80%;
+  --border-strong: 220 16% 58%;
+  --success: 152 60% 30%;
+  --danger: 350 72% 44%;
+  --info: 217 85% 46%;
+  --ring: 258 78% 52%;
 }
 
 .dark {
-  --bg: 222 35% 9%;
-  --text: 210 25% 94%;
-  --muted: 215 14% 62%;
-  --accent: 199 85% 62%;
-  --card: 222 30% 13%;
-  --border: 215 20% 22%;
+  color-scheme: dark;
+  --bg: 222 30% 8%;
+  --surface: 222 24% 12%;
+  --card: 222 22% 14%;
+  --text: 40 20% 96%;
+  --muted: 220 12% 72%;
+  --accent: 258 90% 74%;
+  --accent-text: 258 55% 13%;
+  --border: 220 16% 26%;
+  --border-strong: 220 16% 44%;
+  --success: 152 62% 56%;
+  --danger: 355 85% 70%;
+  --info: 213 90% 68%;
+  --ring: 258 90% 74%;
 }
 
-* {
-  text-rendering: optimizeLegibility;
+@layer base {
+  * {
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg font-body text-text antialiased;
+    caret-color: hsl(var(--accent));
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.28);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--bg));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border-strong));
+    border: 2px solid hsl(var(--bg));
+    border-radius: 8px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }
 
-body {
-  @apply bg-bg text-text font-body antialiased;
-}
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-6 md:px-10;
+  }
 
-::selection {
-  background: hsl(var(--accent) / 0.2);
-}
+  .card {
+    @apply rounded-card border border-border bg-surface p-6;
+  }
 
-a {
-  @apply text-text underline-offset-4 transition-colors;
-}
+  .panel-inverted {
+    @apply rounded-panel bg-text p-8 text-bg md:p-12;
+  }
 
-a:hover {
-  @apply text-accent;
+  .btn-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accentText shadow-panel transition duration-base ease-expo hover:-translate-y-px active:translate-y-0 active:scale-[0.99];
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-borderStrong bg-transparent px-6 py-3 text-sm font-semibold text-text transition duration-base ease-expo hover:-translate-y-px hover:border-accent hover:text-accent active:translate-y-0 active:scale-[0.99];
+  }
+
+  .tag {
+    @apply inline-flex min-h-7 items-center rounded-full border border-border px-2.5 py-1 font-mono text-[11px] leading-none text-muted;
+  }
+
+  .input {
+    @apply min-h-11 w-full rounded-control border border-borderStrong bg-surface px-4 py-3 text-sm text-text shadow-none transition duration-fast ease-expo placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30;
+  }
+
+  .link-arrow {
+    @apply inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-accent transition duration-fast ease-expo hover:text-text;
+  }
 }
 
 .prose {
-  @apply prose-lg max-w-none prose-headings:font-heading prose-headings:text-text prose-p:text-text/90 prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-strong:text-text;
+  @apply prose-lg max-w-none prose-headings:font-heading prose-headings:text-text prose-p:text-text/90 prose-a:text-accent hover:prose-a:underline prose-strong:text-text;
+  max-width: 68ch;
 }
 
 .prose code {
-  @apply rounded bg-card px-1 py-0.5 text-sm text-text;
+  @apply rounded-control bg-card px-1.5 py-0.5 font-mono text-[0.85em] text-text;
 }
 
 .prose blockquote {
-  @apply border-l-2 border-accent/40 text-text/80;
+  @apply rounded-card border border-border bg-card px-5 py-4 text-text/90;
 }
 
-.container-page {
-  @apply mx-auto w-full max-w-6xl px-6 md:px-10;
-}
-
-.card {
-  @apply rounded-2xl border border-border bg-card/70 p-6 shadow-subtle;
-}
-
-.tag {
-  @apply inline-flex items-center rounded-full border border-border px-3 py-1 text-xs uppercase tracking-[0.2em] text-muted;
+.prose hr {
+  @apply border-border;
 }

@@ -1,5 +1,6 @@
 ﻿import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Spectral } from 'next/font/google';
+import { Bricolage_Grotesque, IBM_Plex_Mono, Spectral } from 'next/font/google';
+import { MotionProvider } from '@/components/MotionProvider';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import '@/styles/globals.css';
@@ -13,7 +14,14 @@ const headingFont = Bricolage_Grotesque({
 const bodyFont = Spectral({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
   variable: '--font-body'
+});
+
+const monoFont = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono'
 });
 
 export const metadata: Metadata = {
@@ -56,8 +64,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f7f6f1' },
-    { media: '(prefers-color-scheme: dark)', color: '#0f1117' }
+    { media: '(prefers-color-scheme: light)', color: '#F9F8F6' },
+    { media: '(prefers-color-scheme: dark)', color: '#0E121B' }
   ]
 };
 
@@ -81,7 +89,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`}>
+    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable} ${monoFont.variable}`}>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -90,9 +98,19 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-bg text-text">
-        <SiteHeader />
-        <main className="min-h-[70vh]">{children}</main>
-        <SiteFooter />
+        <MotionProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-full focus:bg-accent focus:px-5 focus:text-sm focus:font-semibold focus:text-accentText"
+          >
+            Skip to content
+          </a>
+          <SiteHeader />
+          <main id="main-content" tabIndex={-1} className="min-h-[70vh] outline-none">
+            {children}
+          </main>
+          <SiteFooter />
+        </MotionProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

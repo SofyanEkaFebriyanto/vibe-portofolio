@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-11
+
+Design overhaul. The content, routes, and SEO plumbing from 1.0.0 are unchanged; the visual system and motion are rebuilt.
+
+### Added
+
+- Motion for React (`motion` package): authored hero entrance on the home page, scroll reveals on inner pages, animated filtering on the notes list. All motion respects `prefers-reduced-motion` via `MotionConfig` and CSS.
+- Design memory files: `PRODUCT.md`, `DESIGN.md`, and `.ui-craft/` (brief with learned constraints, token table with measured contrast ratios, surface spec).
+- Semantic color tokens: surface, card, accent-text, border-strong, success, danger, and info, mapped in `tailwind.config.ts` from CSS variables in `styles/globals.css`.
+- IBM Plex Mono for data (dates, tags, stack lists, counts) and an authored SVG icon set in `components/icons.tsx`.
+- Accessibility affordances: skip-to-content link, visible focus ring on every interactive element, `aria-current` navigation state, `aria-expanded`/`aria-controls` mobile menu with Escape to close, designed empty state for notes search, success state for the copy-email button.
+
+### Changed
+
+- New palette: warm paper and ink neutrals with a single violet accent (the previous blue accent is retired), green reserved for success intent, red for danger intent, blue for external links.
+- Home page recomposed: oversized two-tone headline, portrait panel with mono availability caption, values as ruled rows, one featured panel plus two ruled highlight rows, inverted ink call-to-action band.
+- Equal card grids replaced with ruled rows on about, services, notes, and now pages; section eyebrows removed sitewide; buttons share `.btn-primary`/`.btn-ghost` classes with one label per intent.
+- Type scale raised (display headings to 4xl-6xl with tight tracking and balanced wrapping); prose measure capped at 68ch; blockquotes use a full hairline border instead of a one-sided accent bar.
+
+### Fixed
+
+- Theme toggle no longer uses emoji (sun/moon glyphs), replaced with SVG icons. Touch targets raised to 44px (menu button, nav links, theme toggle, form controls).
+- Removed the global link hover color that set accent text on accent buttons.
+- Verified: build and lint pass, detector clean, all text color pairs at or above 4.5:1 in both themes, no horizontal overflow from 320px to 1280px.
+
 ## [1.0.0] - 2026-12-11
 
 First tagged release. Version 1.0.0 collects everything the site already contained: the full page set, 11 notes, 4 projects, dark mode, SEO plumbing, and the bilingual resume. It also adds the community files a public repo needs: license, code of conduct, contributing guide, changelog, and GitHub templates.
@@ -37,5 +62,6 @@ First tagged release. Version 1.0.0 collects everything the site already contain
 - Vercel build failure caused by the `next-mdx-remote` 4.4.1 security gate.
 - `npm run lint` now passes: added the missing ESLint config and escaped unescaped apostrophes in the about and contact pages (`react/no-unescaped-entities`).
 
-[Unreleased]: https://github.com/SofyanEkaFebriyanto/vibe-portofolio/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/SofyanEkaFebriyanto/vibe-portofolio/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/SofyanEkaFebriyanto/vibe-portofolio/releases/tag/v1.0.1
 [1.0.0]: https://github.com/SofyanEkaFebriyanto/vibe-portofolio/releases/tag/v1.0.0

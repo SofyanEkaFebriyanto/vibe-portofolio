@@ -1,4 +1,7 @@
 import { canonicalFor } from '@/lib/seo';
+import { nowContent } from '@/content/now';
+import { formatDate } from '@/lib/format';
+import { Reveal } from '@/components/Reveal';
 
 export const metadata = {
   alternates: canonicalFor('/now'),
@@ -6,29 +9,47 @@ export const metadata = {
   description: 'A short, current view of what Sofyan is focused on.'
 };
 
-const focusItems = [
-  'Building - reusable projects, not one-off demos.',
-  'Engineering habits - structure, documentation, reproducibility (Docker), and clean iteration.',
-  'Trading as a system - disciplined execution and data, not random signals.',
-  "Writing / Notes - documenting what I learn so it doesn't disappear as temporary understanding."
+const sections = [
+  { heading: 'Focused on', items: nowContent.focusedOn },
+  { heading: 'Learning', items: nowContent.learning },
+  { heading: 'Building', items: nowContent.building }
 ];
 
 export default function NowPage() {
   return (
-    <div className="container-page space-y-10 py-16">
-      <section className="max-w-2xl space-y-4">
-        <p className="text-sm uppercase tracking-[0.3em] text-muted">Now</p>
-        <h1 className="font-heading text-3xl md:text-4xl">Now</h1>
+    <div className="container-page max-w-4xl space-y-16 py-16">
+      <section className="space-y-4">
+        <h1 className="font-heading text-4xl tracking-tight md:text-5xl">Now</h1>
+        <p className="font-mono text-xs text-muted">
+          Updated <time dateTime={nowContent.lastUpdated}>{formatDate(nowContent.lastUpdated)}</time>
+        </p>
       </section>
 
-      <section className="card max-w-3xl space-y-4">
-        <h2 className="font-heading text-2xl">Currently focused on:</h2>
-        <ul className="list-disc space-y-2 pl-5 text-sm text-muted">
-          {focusItems.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </section>
+      {sections.map((section) => (
+        <Reveal key={section.heading}>
+          <section className="space-y-5">
+            <h2 className="font-heading text-2xl tracking-tight">{section.heading}</h2>
+            <ul className="divide-y divide-border border-y border-border">
+              {section.items.map((item) => (
+                <li key={item} className="flex gap-4 py-5 md:px-4">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2.5 h-2.5 w-2.5 shrink-0 rotate-45 bg-accent"
+                  />
+                  <p className="max-w-[65ch] leading-relaxed text-muted">{item}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Reveal>
+      ))}
+
+      <Reveal>
+        <div className="card space-y-3 p-8">
+          <h2 className="font-heading text-2xl tracking-tight">Avoiding</h2>
+          <p className="max-w-[65ch] leading-relaxed text-muted">{nowContent.avoiding}</p>
+        </div>
+      </Reveal>
     </div>
   );
 }

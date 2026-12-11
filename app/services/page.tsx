@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { canonicalFor } from '@/lib/seo';
+import { ArrowRightIcon, CheckIcon } from '@/components/icons';
 export const metadata = {
   alternates: canonicalFor('/services'),
   title: 'Services',
@@ -66,30 +67,30 @@ export default function ServicesPage() {
   return (
     <div className="container-page space-y-24 py-16">
       <section className="max-w-3xl space-y-6">
-        <p className="text-sm uppercase tracking-[0.3em] text-muted">Services</p>
-        <h1 className="font-heading text-3xl leading-tight md:text-5xl">
+        <h1 className="font-heading text-4xl leading-[1.05] tracking-tight md:text-6xl">
           I build software that ships and stays up.
         </h1>
-        <p className="text-lg text-muted">
+        <p className="text-lg leading-relaxed text-muted">
           Currently available for select freelance projects. If you need something
-          built, deployed, and maintained — not just coded — let&apos;s talk.
+          built, deployed, and maintained, not just coded, let&apos;s talk.
         </p>
-        <Link
-          href="/contact"
-          className="inline-flex rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-subtle transition hover:brightness-110"
-        >
+        <Link href="/contact" className="btn-primary">
           Start a project
+          <ArrowRightIcon className="h-4 w-4" />
         </Link>
       </section>
 
       <section className="space-y-8">
         <h2 className="font-heading text-2xl">What I do</h2>
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="divide-y divide-border border-y border-border">
           {services.map((s) => (
-            <div key={s.title} className="card">
-              <h3 className="font-heading text-xl">{s.title}</h3>
-              <p className="mt-3 text-sm text-muted">{s.desc}</p>
-              <div className="mt-4 flex flex-wrap gap-2">
+            <div
+              key={s.title}
+              className="grid gap-3 py-7 transition-colors duration-base ease-expo hover:bg-card/60 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,1fr)] md:gap-8 md:px-4"
+            >
+              <h3 className="font-heading text-xl tracking-tight">{s.title}</h3>
+              <p className="max-w-[60ch] leading-relaxed text-muted">{s.desc}</p>
+              <div className="flex flex-wrap content-start gap-2">
                 {s.tags.map((t) => (
                   <span key={t} className="tag">{t}</span>
                 ))}
@@ -104,7 +105,9 @@ export default function ServicesPage() {
         <div className="grid gap-6 md:grid-cols-2">
           {reasons.map((r) => (
             <div key={r.title} className="flex gap-4">
-              <span className="font-heading text-2xl text-accent">✓</span>
+              <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent">
+                <CheckIcon className="h-4 w-4" />
+              </span>
               <div>
                 <h3 className="font-heading text-lg">{r.title}</h3>
                 <p className="mt-2 text-sm text-muted">{r.desc}</p>
@@ -129,15 +132,17 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="card space-y-4 text-center !p-10">
-        <h2 className="font-heading text-2xl">Have something in mind?</h2>
-        <p className="text-muted">The first chat is free and there&apos;s no pressure. Worst case, you get honest advice.</p>
-        <Link
-          href="/contact"
-          className="inline-flex rounded-full bg-accent px-8 py-3 text-sm font-semibold text-white shadow-subtle transition hover:brightness-110"
-        >
-          Get in touch
-        </Link>
+      <section className="panel-inverted space-y-5">
+        <h2 className="font-heading text-3xl tracking-tight">Have something in mind?</h2>
+        <p className="max-w-xl leading-relaxed text-bg/80">
+          The first chat is free and there&apos;s no pressure. Worst case, you get honest advice.
+        </p>
+        <div>
+          <Link href="/contact" className="btn-primary">
+            Start a project
+            <ArrowRightIcon className="h-4 w-4" />
+          </Link>
+        </div>
       </section>
     </div>
   );

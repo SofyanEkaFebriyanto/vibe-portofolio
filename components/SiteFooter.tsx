@@ -10,22 +10,30 @@ const footerLinks = [
 export const SiteFooter = () => {
   return (
     <footer className="border-t border-border">
-      <div className="container-page flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-center">
-        <div className="text-sm text-muted">
-          <p className="font-heading text-base text-text">Sofyan Eka Febriyanto</p>
-          <p>
-            Sofyan. Vocational student. Focused on software, data, and decision-making systems. I
-            build things that actually work, not just ideas.
+      <div className="container-page space-y-8 py-12">
+        <p className="font-heading text-3xl tracking-tight md:text-5xl">
+          Sofyan Eka Febriyanto
+        </p>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <p className="max-w-xl text-sm leading-relaxed text-muted">
+            Vocational student focused on software, data, and decision-making systems.
+            I build things that actually work, not just ideas.
           </p>
+          <nav aria-label="Footer" className="flex flex-wrap items-center gap-1">
+            {footerLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex min-h-11 items-center rounded-control px-3 text-sm text-muted transition duration-fast ease-expo hover:text-accent"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
-        <div className="flex flex-wrap gap-4 text-sm text-muted">
-          {footerLinks.map((item) => (
-            <Link key={item.href} href={item.href} className="hover:text-accent">
-              {item.label}
-            </Link>
-          ))}
-        </div>
-        <p className="text-xs text-muted">(c) 2026 Sofyan Eka Febriyanto</p>
+        <p className="border-t border-border pt-6 font-mono text-xs text-muted">
+          © 2026 Sofyan Eka Febriyanto
+        </p>
       </div>
     </footer>
   );

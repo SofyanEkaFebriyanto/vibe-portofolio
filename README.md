@@ -42,7 +42,7 @@ _Membangun dengan kode. Berpikir dengan data._
 
 I am a software developer. I started with Laravel and Flutter, and now I spend most of my time on Go backends, self-hosted systems, and AI tooling that runs on my own machines. I like owning one system end to end: the API, the app, and the server it runs on.
 
-This repository is the source code for [sefy.my.id](https://sefy.my.id/). It contains the site itself, the notes I publish there, and the data behind the projects page. Version 1.0.0 is the first tagged release. It collects everything the site already does in one place.
+This repository is the source code for [sefy.my.id](https://sefy.my.id/). It contains the site itself, the notes I publish there, and the data behind the projects page. Version 1.0.0 is the first tagged release. It collects everything the site already does in one place. Version 1.0.1 is a design overhaul: new violet token system, ruled-row layouts, SVG icon set, and Motion animation, with all routes and content unchanged.
 
 _Versi Indonesia: Saya software developer. Awalnya Laravel dan Flutter, sekarang saya banyak menghabiskan waktu di backend Go, sistem self-hosted, dan tooling AI yang berjalan di mesin saya sendiri. Saya suka menangani satu sistem dari ujung ke ujung: API, aplikasi, dan server tempat ia berjalan. Repo ini adalah source code untuk sefy.my.id, termasuk catatan dan data di balik halaman proyek. Versi 1.0.0 adalah rilis bertag pertama yang merangkum semua fitur situs saat ini._
 
@@ -58,7 +58,7 @@ Current focus lives in [content/now.ts](content/now.ts) and on the live [/now pa
 - SEO basics done properly: per-page canonical URLs with trailing slashes, `sitemap.ts`, `robots.ts`, Open Graph and Twitter metadata with a generated OG image, and a Person JSON-LD schema in the root layout.
 - Static export (`output: 'export'` in `next.config.mjs`), so the build is a plain `out/` folder you can host anywhere.
 - Contact form that opens the reader's mail client, plus a copy-email button.
-- Typography: Bricolage Grotesque for headings, Spectral for body text. Colors come from Tailwind theme tokens backed by CSS variables in `styles/globals.css`.
+- Typography: Bricolage Grotesque for headings, Spectral for body text, IBM Plex Mono for data (dates, tags, stack lists). Colors come from Tailwind theme tokens backed by CSS variables in `styles/globals.css`. Animation: Motion for React, reduced-motion aware.
 
 _Versi Indonesia: 8 halaman (home, about, projects, services, notes, now, resume, contact) plus 404 kustom. 11 catatan MDX terurut dari terbaru, 4 proyek dengan studi kasus lengkap, dark mode tersimpan di localStorage, resume dua bahasa (ID dan EN), SEO lengkap (canonical, sitemap, robots, OG image, JSON-LD), build statis ke folder `out/`, dan form kontak via mail client._
 
@@ -107,7 +107,7 @@ Notes are short essays on systems, self-hosting, testing, and things I break and
 
 ## Tech Stack / Teknologi
 
-Versions below match `package.json` at v1.0.0.
+Versions below match `package.json` at v1.0.1.
 
 | Layer | Choice | Version |
 | --- | --- | --- |
@@ -120,7 +120,8 @@ Versions below match `package.json` at v1.0.0.
 | Markdown | `remark-gfm` (tables, strikethrough, autolinks) | 4.0.0 |
 | Frontmatter | `gray-matter` | 4.0.3 |
 | Lint | ESLint with `eslint-config-next` | 8.57.0 / 14.2.5 |
-| Fonts | Bricolage Grotesque, Spectral (via `next/font/google`) | loaded at build time |
+| Fonts | Bricolage Grotesque, Spectral, IBM Plex Mono (via `next/font/google`) | loaded at build time |
+| Animation | Motion for React (`motion/react`) | see `package.json` |
 
 ## Project Structure / Struktur Proyek
 
@@ -213,6 +214,12 @@ tags: ["tag-one", "tag-two"]
 Notes are sorted by `date`, newest first. The `excerpt` falls back to the first 160 characters of the body when it is omitted (see `lib/notes.ts`). Run `npm run build` before publishing to check that the MDX parses.
 
 _Versi Indonesia: buat file `.mdx` baru di folder `content/notes/`, isi frontmatter (title, date, excerpt, tags), lalu tulis isinya. Nama file menjadi slug URL. Catatan terurut berdasarkan tanggal dari yang terbaru._
+
+## Design System / Sistem Desain
+
+Design tokens live in `styles/globals.css` (one CSS variable per intent, light and dark themes), mapped into Tailwind in `tailwind.config.ts`. The operating brief, the token table with measured contrast ratios, and the per-surface spec live in `.ui-craft/`; product context is in `PRODUCT.md` and the visual system summary in `DESIGN.md`.
+
+Animation uses Motion for React (`motion/react`): an authored hero entrance on the home page, scroll reveals on inner pages, and animated filtering on the notes list. All motion respects `prefers-reduced-motion`. The palette is restricted to blue, green, black, white, purple, and red, with violet as the single primary accent.
 
 ## Customize Content / Kustomisasi Konten
 
@@ -318,7 +325,8 @@ _Versi Indonesia: kode berlisensi MIT (lihat LICENSE). Konten seperti catatan, f
 - [Next.js](https://nextjs.org/) and the Vercel team for the framework and hosting
 - [Tailwind CSS](https://tailwindcss.com/) for utility styling
 - [next-mdx-remote](https://github.com/hashicorp/next-mdx-remote), [gray-matter](https://github.com/jonschlinkert/gray-matter), and [remark-gfm](https://github.com/remarkjs/remark-gfm) for the notes pipeline
-- Google Fonts for [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) and [Spectral](https://fonts.google.com/specimen/Spectral)
+- Google Fonts for [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), [Spectral](https://fonts.google.com/specimen/Spectral), and [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono)
+- [Motion](https://motion.dev/) for React animation
 - [Contributor Covenant](https://www.contributor-covenant.org/) for the Code of Conduct text
 
 ---

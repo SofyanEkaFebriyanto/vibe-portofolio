@@ -11,27 +11,40 @@ const config: Config = {
     extend: {
       colors: {
         bg: 'hsl(var(--bg))',
+        surface: 'hsl(var(--surface))',
+        card: 'hsl(var(--card))',
         text: 'hsl(var(--text))',
         muted: 'hsl(var(--muted))',
         accent: 'hsl(var(--accent))',
-        card: 'hsl(var(--card))',
-        border: 'hsl(var(--border))'
+        accentText: 'hsl(var(--accent-text))',
+        border: 'hsl(var(--border))',
+        borderStrong: 'hsl(var(--border-strong))',
+        success: 'hsl(var(--success))',
+        danger: 'hsl(var(--danger))',
+        info: 'hsl(var(--info))'
       },
       fontFamily: {
-        heading: ['var(--font-heading)', 'serif'],
-        body: ['var(--font-body)', 'serif']
+        heading: ['var(--font-heading)', 'sans-serif'],
+        body: ['var(--font-body)', 'serif'],
+        mono: ['var(--font-mono)', 'monospace']
+      },
+      borderRadius: {
+        control: '8px',
+        card: '12px',
+        panel: '20px'
       },
       boxShadow: {
-        subtle: '0 10px 30px -20px hsl(var(--text) / 0.2)'
+        panel:
+          '0 24px 48px -24px hsl(var(--text) / 0.35), 0 8px 16px -12px hsl(var(--text) / 0.22)'
       },
-      keyframes: {
-        fadeUp: {
-          '0%': { opacity: '0', transform: 'translateY(10px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' }
-        }
+      transitionDuration: {
+        fast: '120ms',
+        base: '200ms',
+        slow: '320ms',
+        reveal: '480ms'
       },
-      animation: {
-        'fade-up': 'fadeUp 0.6s ease-out both'
+      transitionTimingFunction: {
+        expo: 'cubic-bezier(0.22, 1, 0.36, 1)'
       }
     }
   },

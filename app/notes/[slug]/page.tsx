@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import { formatDate } from '@/lib/format';
 import { canonicalFor } from '@/lib/seo';
 import { getNoteBySlug, getNoteSlugs } from '@/lib/notes';
+import { ArrowLeftIcon } from '@/components/icons';
 
 export async function generateStaticParams() {
   const slugs = await getNoteSlugs();
@@ -39,13 +40,19 @@ export default async function NoteDetailPage({ params }: { params: { slug: strin
 
   return (
     <div className="container-page space-y-10 py-16">
-      <Link href="/notes" className="text-sm text-muted hover:text-accent">
+      <Link
+        href="/notes"
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted transition duration-fast ease-expo hover:text-accent"
+      >
+        <ArrowLeftIcon className="h-4 w-4" />
         Back to notes
       </Link>
-      <header className="max-w-3xl space-y-4">
-        <p className="text-xs uppercase tracking-[0.3em] text-muted">{formatDate(note.date)}</p>
-        <h1 className="font-heading text-4xl">{note.title}</h1>
-        <p className="text-sm text-muted">{note.excerpt}</p>
+      <header className="max-w-3xl space-y-5">
+        <h1 className="font-heading text-4xl tracking-tight md:text-5xl">{note.title}</h1>
+        <p className="font-mono text-xs text-muted">
+          <time dateTime={note.date}>{formatDate(note.date)}</time>
+        </p>
+        <p className="text-lg leading-relaxed text-muted">{note.excerpt}</p>
         <div className="flex flex-wrap gap-2">
           {note.tags.map((tag) => (
             <span key={tag} className="tag">

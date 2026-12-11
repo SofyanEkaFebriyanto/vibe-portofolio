@@ -1,11 +1,14 @@
 import Link from 'next/link';
-import { canonicalFor } from '@/lib/seo';
 import Image from 'next/image';
-import { values } from '@/data/values';
+import { canonicalFor } from '@/lib/seo';
 import { projects } from '@/data/projects';
 import { nowContent } from '@/content/now';
 import { getLatestNote } from '@/lib/notes';
 import { formatDate } from '@/lib/format';
+import { Hero } from '@/components/Hero';
+import { Reveal } from '@/components/Reveal';
+import { ValuesList } from '@/components/ValuesList';
+import { ArrowRightIcon, ArrowUpRightIcon } from '@/components/icons';
 
 export const metadata = {
   alternates: canonicalFor('/'),
@@ -19,131 +22,140 @@ export default async function HomePage() {
   const nowPreview = nowContent.focusedOn[0];
 
   return (
-    <div className="space-y-24 py-16">
-      <section className="container-page space-y-10">
-        <div className="flex flex-col-reverse items-center text-center gap-8 md:flex-row md:items-center md:text-left animate-fade-up">
-          <div className="max-w-2xl space-y-6">
-            <p className="text-xs md:text-sm uppercase tracking-[0.3em] text-muted">Sofyan Eka Febriyanto</p>
-            <h1 className="font-heading text-3xl leading-tight md:text-6xl">
-              Building with code. Thinking with data.
-            </h1>
-            <p className="text-base md:text-lg text-muted">
-              Software developer — Laravel &amp; Flutter background, now going deep on Go.
-              I like owning one system end-to-end: the API, the app, and the server it runs on.
-            </p>
-            <div className="flex flex-wrap justify-center md:justify-start gap-4">
-              <Link
-                href="/projects"
-                className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-subtle transition hover:brightness-110"
-              >
-                See Projects
-              </Link>
-              <Link
-                href="/contact"
-                className="rounded-full border border-border px-6 py-3 text-sm font-semibold text-text transition hover:border-accent hover:text-accent"
-              >
-                Get in Touch
-              </Link>
-            </div>
-          </div>
-          <div className="shrink-0">
-            <Image
-              src="/images/profile.jpg?v=2"
-              alt="Sofyan Eka Febriyanto"
-              width={240}
-              height={240}
-              priority
-              className="rounded-full object-cover ring-1 ring-border shadow-subtle aspect-square w-36 h-36 md:w-60 md:h-60"
-            />
-          </div>
-        </div>
-      </section>
+    <div className="space-y-24 pb-24">
+      <Hero />
 
       <section className="container-page space-y-8">
-        <div className="flex items-center justify-between">
-          <h2 className="font-heading text-2xl">What I care about</h2>
-          <Link href="/about" className="text-sm text-muted hover:text-accent">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-heading text-3xl tracking-tight md:text-4xl">
+            What I care about
+          </h2>
+          <Link href="/about" className="link-arrow">
             About the system
+            <ArrowUpRightIcon className="h-4 w-4" />
           </Link>
         </div>
-        <div className="grid gap-6 md:grid-cols-2">
-          {values.map((value) => (
-            <div key={value.title} className="card">
-              <h3 className="font-heading text-xl">{value.title}</h3>
-              <p className="mt-3 text-sm text-muted">{value.description}</p>
-            </div>
-          ))}
-        </div>
+        <ValuesList />
       </section>
 
-      <section className="container-page space-y-6">
-        <h2 className="font-heading text-2xl">Highlights</h2>
-        <div className="grid gap-6 md:grid-cols-3">
-          <article className="card flex flex-col justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-muted">Top project</p>
-              <h3 className="mt-3 font-heading text-xl">{featuredProject.title}</h3>
-              <p className="mt-3 text-sm text-muted">{featuredProject.summary}</p>
+      <section className="container-page space-y-10">
+        <h2 className="font-heading text-3xl tracking-tight md:text-4xl">Highlights</h2>
+
+        <Reveal>
+          <article className="grid gap-8 rounded-panel border border-border bg-card p-6 md:grid-cols-2 md:p-10">
+            <div className="space-y-5">
+              <h3 className="font-heading text-3xl tracking-tight md:text-4xl">
+                {featuredProject.title}
+              </h3>
+              <p className="max-w-[55ch] leading-relaxed text-muted">
+                {featuredProject.summary}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {featuredProject.stack.map((item) => (
+                  <span key={item} className="tag">
+                    {item}
+                  </span>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-x-6 gap-y-2 pt-1">
+                <Link href="/projects#featured-case-study" className="link-arrow">
+                  Read the case study
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+                {featuredProject.links.map((link) =>
+                  link.href ? (
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      className="link-arrow"
+                      style={{ color: 'hsl(var(--info))' }}
+                    >
+                      {link.label}
+                      <ArrowUpRightIcon className="h-4 w-4" />
+                    </Link>
+                  ) : null
+                )}
+              </div>
             </div>
-            <Link
-              href="/projects"
-              className="mt-6 inline-flex text-sm font-semibold text-accent"
-            >
-              Explore projects
-            </Link>
+            <div className="overflow-hidden rounded-panel border border-border bg-bg">
+              <Image
+                src={featuredProject.image}
+                alt={`${featuredProject.title} illustration`}
+                width={1200}
+                height={800}
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="h-full min-h-56 w-full object-cover"
+              />
+            </div>
           </article>
-          <article className="card flex flex-col justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-muted">Latest note</p>
+        </Reveal>
+
+        <div className="grid gap-10 md:grid-cols-2 md:gap-12">
+          <Reveal delay={0.05}>
+            <article className="space-y-3 border-t border-border pt-6">
+              <h3 className="font-heading text-2xl tracking-tight">
+                <Link href="/notes" className="transition-colors duration-fast ease-expo hover:text-accent">
+                  {latestNote ? latestNote.title : 'No notes yet'}
+                </Link>
+              </h3>
               {latestNote ? (
                 <>
-                  <h3 className="mt-3 font-heading text-xl">{latestNote.title}</h3>
-                  <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted">
-                    {formatDate(latestNote.date)}
+                  <p className="font-mono text-xs text-muted">
+                    <time dateTime={latestNote.date}>{formatDate(latestNote.date)}</time>
+                    {' · Latest note'}
                   </p>
-                  <p className="mt-3 text-sm text-muted">{latestNote.excerpt}</p>
+                  <p className="leading-relaxed text-muted">{latestNote.excerpt}</p>
                 </>
               ) : (
-                <p className="mt-3 text-sm text-muted">New notes are coming soon.</p>
+                <p className="leading-relaxed text-muted">New notes are coming soon.</p>
               )}
-            </div>
-            <Link
-              href="/notes"
-              className="mt-6 inline-flex text-sm font-semibold text-accent"
-            >
-              Read notes
-            </Link>
-          </article>
-          <article className="card flex flex-col justify-between">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-muted">Now</p>
-              <h3 className="mt-3 font-heading text-xl">Current focus</h3>
-              <p className="mt-3 text-sm text-muted">{nowPreview}</p>
-            </div>
-            <Link href="/now" className="mt-6 inline-flex text-sm font-semibold text-accent">
-              See now
-            </Link>
-          </article>
+              <Link href="/notes" className="link-arrow">
+                Read notes
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+            </article>
+          </Reveal>
+
+          <Reveal delay={0.12}>
+            <article className="space-y-3 border-t border-border pt-6">
+              <h3 className="font-heading text-2xl tracking-tight">
+                <Link href="/now" className="transition-colors duration-fast ease-expo hover:text-accent">
+                  Current focus
+                </Link>
+              </h3>
+              <p className="font-mono text-xs text-muted">
+                <time dateTime={nowContent.lastUpdated}>
+                  Updated {formatDate(nowContent.lastUpdated)}
+                </time>
+              </p>
+              <p className="leading-relaxed text-muted">{nowPreview}</p>
+              <Link href="/now" className="link-arrow">
+                Open the Now page
+                <ArrowUpRightIcon className="h-4 w-4" />
+              </Link>
+            </article>
+          </Reveal>
         </div>
       </section>
 
       <section className="container-page">
-        <div className="card !p-10 text-center space-y-4">
-          <p className="text-xs uppercase tracking-[0.2em] text-muted">Available for work</p>
-          <h2 className="font-heading text-3xl">Need something built?</h2>
-          <p className="text-muted max-w-xl mx-auto">
-            Backends, mobile apps, web apps, AI features, deployments.
-            I build it, ship it, and keep it running.
-          </p>
-          <div className="pt-2">
-            <Link
-              href="/services"
-              className="inline-flex rounded-full bg-accent px-8 py-3 text-sm font-semibold text-white shadow-subtle transition hover:brightness-110"
-            >
-              See services
+        <Reveal>
+          <div className="panel-inverted flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-xl space-y-4">
+              <h2 className="font-heading text-3xl tracking-tight md:text-4xl">
+                Need something built?
+              </h2>
+              <p className="leading-relaxed text-bg/80">
+                Backends, mobile apps, web apps, AI features, deployments.
+                I build it, ship it, and keep it running.
+              </p>
+            </div>
+            <Link href="/contact" className="btn-primary shrink-0">
+              Start a project
+              <ArrowRightIcon className="h-4 w-4" />
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

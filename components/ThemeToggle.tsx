@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { MoonIcon, SunIcon } from './icons';
 
 export const ThemeToggle = () => {
   const [dark, setDark] = useState(false);
@@ -21,17 +22,19 @@ export const ThemeToggle = () => {
   };
 
   if (!mounted) {
-    return <span className="inline-block h-9 w-9" aria-hidden />;
+    return <span className="inline-block h-11 w-11 shrink-0" aria-hidden="true" />;
   }
 
   return (
     <button
+      type="button"
       onClick={toggle}
       aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+      aria-pressed={dark}
       title={dark ? 'Light mode' : 'Dark mode'}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border text-lg transition hover:border-accent hover:text-accent"
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-borderStrong transition duration-fast ease-expo hover:border-accent hover:text-accent active:scale-[0.97]"
     >
-      {dark ? '☀️' : '🌙'}
+      {dark ? <SunIcon className="h-5 w-5" /> : <MoonIcon className="h-5 w-5" />}
     </button>
   );
 };
