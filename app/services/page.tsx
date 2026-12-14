@@ -5,13 +5,13 @@ import { ArrowRightIcon, CheckIcon } from '@/components/icons';
 export const metadata = {
   alternates: canonicalFor('/services'),
   title: 'Services',
-  description: 'What I can build for you — backends, mobile apps, web apps, AI integration, and deployment.'
+  description: 'What I can build for you: backends, mobile apps, web apps, AI integration, and deployment.'
 };
 
 const services = [
   {
     title: 'Backend APIs',
-    desc: 'REST APIs that are boringly correct. Laravel or Go, with auth, roles, and test coverage — not just happy paths.',
+    desc: 'REST APIs that are boringly correct. Laravel or Go, with auth, roles, and test coverage, not just happy paths.',
     tags: ['Laravel', 'Go', 'REST', 'MySQL', 'SQLite']
   },
   {
@@ -21,7 +21,7 @@ const services = [
   },
   {
     title: 'Web Apps',
-    desc: 'Full-stack web apps — from landing pages to dashboards. Fast, clean, and easy to maintain.',
+    desc: 'Full-stack web apps, from landing pages to dashboards. Fast, clean, and easy to maintain.',
     tags: ['Next.js', 'React', 'Tailwind CSS']
   },
   {
@@ -31,7 +31,7 @@ const services = [
   },
   {
     title: 'Deploy & Self-hosting',
-    desc: 'Your app, running somewhere real. VPS setup, Docker, tunnels, domains, SSL, monitoring — I host my own infrastructure, so I know this stack cold.',
+    desc: 'Your app, running somewhere real. VPS setup, Docker, tunnels, domains, SSL, monitoring. I host my own infrastructure, so I know this stack cold.',
     tags: ['Linux', 'Docker', 'Cloudflare', 'CI/CD']
   }
 ];
@@ -47,7 +47,7 @@ const reasons = [
   },
   {
     title: 'Clear communication',
-    desc: 'Regular updates, working demos, honest timelines. If something will take longer, you\'ll hear it from me first — not after the deadline.'
+    desc: 'Regular updates, working demos, honest timelines. If something will take longer, you\'ll hear it from me first, not after the deadline.'
   },
   {
     title: 'Production experience',
@@ -56,7 +56,7 @@ const reasons = [
 ];
 
 const steps = [
-  { n: '01', title: 'Chat', desc: 'Tell me what you need. No commitment, no sales pitch — just a conversation about whether I\'m the right fit.' },
+  { n: '01', title: 'Chat', desc: 'Tell me what you need. No commitment, no sales pitch, just a conversation about whether I\'m the right fit.' },
   { n: '02', title: 'Scope', desc: 'We agree on exactly what gets built, by when, and for how much. Written down, no surprises.' },
   { n: '03', title: 'Build', desc: 'I build in the open with regular updates and working demos you can click through.' },
   { n: '04', title: 'Launch', desc: 'Deployed, tested, documented. You get the code, the docs, and a walkthrough.' },

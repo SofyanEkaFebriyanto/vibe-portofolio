@@ -34,7 +34,7 @@ const timeline = [
   {
     year: '2026',
     detail:
-      'Systems phase: Noir — a voice-to-voice AI assistant with tool-calling agent and memory, live 24/7 on my homelab STB. Going deep on Go, running my own infra (tunnels, gateways, deploys).'
+      'Systems phase: Noir, a voice-to-voice AI assistant with tool-calling agent and memory, live 24/7 on my homelab STB. Going deep on Go, running my own infra (tunnels, gateways, deploys).'
   }
 ];
 

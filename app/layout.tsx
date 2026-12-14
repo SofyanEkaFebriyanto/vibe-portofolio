@@ -27,7 +27,7 @@ const monoFont = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://sefy.my.id'),
   title: {
-    default: 'Sofyan Eka Febriyanto — Software Developer',
+    default: 'Sofyan Eka Febriyanto, Software Developer',
     template: '%s | Sofyan Eka Febriyanto'
   },
   description:
@@ -45,18 +45,18 @@ export const metadata: Metadata = {
     }
   },
   openGraph: {
-    title: 'Sofyan Eka Febriyanto — Software Developer',
+    title: 'Sofyan Eka Febriyanto, Software Developer',
     description:
       'Building with code. Thinking with data. Backend APIs, mobile apps, and self-hosted systems.',
     url: 'https://sefy.my.id',
     siteName: 'Sofyan Eka Febriyanto',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Sofyan Eka Febriyanto — Building with code. Thinking with data.' }],
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Sofyan Eka Febriyanto, building with code. Thinking with data.' }],
     locale: 'en_US',
     type: 'website'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Sofyan Eka Febriyanto — Software Developer',
+    title: 'Sofyan Eka Febriyanto, Software Developer',
     description: 'Building with code. Thinking with data.',
     images: ['/opengraph-image']
   }

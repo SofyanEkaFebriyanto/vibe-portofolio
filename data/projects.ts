@@ -17,7 +17,7 @@ export const projects: Project[] = [
   {
     slug: 'noir-app',
     title: 'Noir App',
-    summary: 'Personal AI assistant — full voice-to-voice, with an agent that uses tools and a memory that learns.',
+    summary: 'Personal AI assistant: full voice-to-voice, with an agent that uses tools and a memory that learns.',
     context: 'I wanted a personal assistant that feels like mine: it remembers, it acts, and I can talk to it.',
     problem: 'Cloud assistants forget everything and can\'t touch my own machines. I wanted one brain across web, phone, and homelab.',
     approach: 'Go backend with an LLM tool-calling loop (file edits, shell, web fetch, todos), async fact extraction into SQLite, proactive check-ins, and a voice web UI. One brain, many bodies.',
@@ -47,7 +47,7 @@ export const projects: Project[] = [
   {
     slug: 'api-ujikom',
     title: 'API Ujikom',
-    summary: 'Laravel REST API for competency exams — 136 validated test cases.',
+    summary: 'Laravel REST API for competency exams, 136 validated test cases.',
     context: 'Backend for a vocational competency exam system (ujian kompetensi).',
     problem: 'Exam APIs need to be boringly correct: auth, roles, and edge cases all covered.',
     approach: 'Laravel REST API with role middleware, validated against 136 test cases (positive + negative), plus a web UI test sheet.',
@@ -62,7 +62,7 @@ export const projects: Project[] = [
     title: 'Kenfa E-commerce',
     summary: 'E-commerce platform built and maintained end-to-end, live in production.',
     context: 'A real store that needed catalog, checkout, and someone to keep it running.',
-    problem: 'A store is never "done" — it needs steady ownership, not just a launch.',
+    problem: 'A store is never "done": it needs steady ownership, not just a launch.',
     approach: 'Built with Laravel, deployed to production hosting, maintained continuously: features, fixes, and ops.',
     result: 'Live and serving customers.',
     lessons: 'Maintaining a production app teaches more than starting five new ones.',

@@ -13,7 +13,7 @@ import { ArrowRightIcon, ArrowUpRightIcon } from '@/components/icons';
 export const metadata = {
   alternates: canonicalFor('/'),
   description:
-    'Sofyan Eka Febriyanto — software developer (Laravel, Flutter, Go). Backend APIs, mobile apps, and self-hosted systems.'
+    'Sofyan Eka Febriyanto, software developer (Laravel, Flutter, Go). Backend APIs, mobile apps, and self-hosted systems.'
 };
 
 export default async function HomePage() {
