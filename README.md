@@ -332,3 +332,6 @@ _Versi Indonesia: kode berlisensi MIT (lihat LICENSE). Konten seperti catatan, f
 ---
 
 Built by [Sofyan Eka Febriyanto](https://sefy.my.id/). [Back to top](#sofyan-eka-febriyanto--personal-site)
+## Security
+
+Please report vulnerabilities privately — see [SECURITY.md](SECURITY.md).
