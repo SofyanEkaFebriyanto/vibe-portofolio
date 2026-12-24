@@ -79,7 +79,10 @@ const personSchema = {
   knowsAbout: ['Go', 'Laravel', 'Flutter', 'REST APIs', 'Self-hosting', 'Linux'],
   sameAs: [
     'https://github.com/SofyanEkaFebriyanto',
-    'https://www.instagram.com/fya.n9'
+    'https://www.instagram.com/fya.n9',
+    'https://www.linkedin.com/in/sofyan-eka-febriyanto',
+    'https://x.com/SofyanEkaFebriyanto',
+    'https://www.sofyan.bond/'
   ]
 };
 
