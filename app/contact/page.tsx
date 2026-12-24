@@ -85,7 +85,7 @@ export default function ContactPage() {
                 { label: 'GitHub', href: 'https://github.com/SofyanEkaFebriyanto' },
                 { label: 'Instagram @fya.n9', href: 'https://www.instagram.com/fya.n9' },
                 { label: 'LinkedIn', href: 'https://linkedin.com/in/sofyan-eka-febriyanto' },
-                { label: 'X', href: 'https://x.com/SofyanEkaFebriyanto' },
+                { label: 'X', href: 'https://x.com/sofyanofg' },
                 { label: 'Sofyan Eka Febriyanto di sofyan.bond', href: 'https://www.sofyan.bond/' }
               ].map((social) => (
                 <Link

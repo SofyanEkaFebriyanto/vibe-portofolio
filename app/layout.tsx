@@ -81,7 +81,7 @@ const personSchema = {
     'https://github.com/SofyanEkaFebriyanto',
     'https://www.instagram.com/fya.n9',
     'https://www.linkedin.com/in/sofyan-eka-febriyanto',
-    'https://x.com/SofyanEkaFebriyanto',
+    'https://x.com/sofyanofg',
     'https://www.sofyan.bond/'
   ]
 };

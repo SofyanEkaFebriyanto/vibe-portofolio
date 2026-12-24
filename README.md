@@ -302,7 +302,7 @@ Want your name here? See [Contributing](#contributing--berkontribusi) above.
 - Email: [sofyanekafebriyanto@gmail.com](mailto:sofyanekafebriyanto@gmail.com)
 - GitHub: [@SofyanEkaFebriyanto](https://github.com/SofyanEkaFebriyanto)
 - LinkedIn: [sofyan-eka-febriyanto](https://www.linkedin.com/in/sofyan-eka-febriyanto)
-- X: [@SofyanEkaFebriyanto](https://x.com/SofyanEkaFebriyanto)
+- X: [@sofyanofg](https://x.com/sofyanofg)
 - Instagram: [@fya.n9](https://www.instagram.com/fya.n9)
 
 For project work, start on the [services page](https://sefy.my.id/services/) or write to the email above. For questions about this repo, a Discussion thread gets a better answer than a DM, because the answer stays searchable.
