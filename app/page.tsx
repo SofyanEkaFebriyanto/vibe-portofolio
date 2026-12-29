@@ -6,6 +6,7 @@ import { nowContent } from '@/content/now';
 import { getLatestNote } from '@/lib/notes';
 import { formatDate } from '@/lib/format';
 import { Hero } from '@/components/Hero';
+import { SystemSceneLazy } from '@/components/SystemSceneLazy';
 import { Reveal } from '@/components/Reveal';
 import { ValuesList } from '@/components/ValuesList';
 import { ArrowRightIcon, ArrowUpRightIcon } from '@/components/icons';
@@ -24,6 +25,12 @@ export default async function HomePage() {
   return (
     <div className="space-y-24 pb-24">
       <Hero />
+
+      <section className="container-page" aria-label="Interactive system diagram">
+        <Reveal>
+          <SystemSceneLazy />
+        </Reveal>
+      </section>
 
       <section className="container-page space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
