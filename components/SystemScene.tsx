@@ -83,17 +83,17 @@ export const SystemScene = () => {
     const coreMaterial = track(
       new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: 0.9 })
     );
-    const core = new THREE.Mesh(track(new THREE.IcosahedronGeometry(1.05, 1)), coreMaterial);
+    const core = new THREE.Mesh(track(new THREE.IcosahedronGeometry(1.26, 1)), coreMaterial);
     group.add(core);
 
     const innerMaterial = track(
       new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: 0.35 })
     );
-    const inner = new THREE.Mesh(track(new THREE.IcosahedronGeometry(0.62, 0)), innerMaterial);
+    const inner = new THREE.Mesh(track(new THREE.IcosahedronGeometry(0.74, 0)), innerMaterial);
     group.add(inner);
 
     const ringMaterial = track(
-      new THREE.LineBasicMaterial({ transparent: true, opacity: 0.4 })
+      new THREE.LineBasicMaterial({ transparent: true, opacity: 0.68 })
     );
     const nodeMeshes = NODES.map((node) => {
       const ringPoints: THREE.Vector3[] = [];
@@ -111,7 +111,7 @@ export const SystemScene = () => {
       group.add(ring);
 
       const material = track(new THREE.MeshBasicMaterial());
-      const mesh = new THREE.Mesh(track(new THREE.SphereGeometry(0.14, 24, 24)), material);
+      const mesh = new THREE.Mesh(track(new THREE.SphereGeometry(0.17, 24, 24)), material);
       group.add(mesh);
 
       const linkGeometry = track(
@@ -120,15 +120,38 @@ export const SystemScene = () => {
       const link = new THREE.Line(linkGeometry, ringMaterial);
       group.add(link);
 
-      return { node, mesh, material, linkGeometry };
+      const labelCanvas = document.createElement('canvas');
+      labelCanvas.width = 256;
+      labelCanvas.height = 80;
+      const labelTexture = track(new THREE.CanvasTexture(labelCanvas));
+      labelTexture.colorSpace = THREE.SRGBColorSpace;
+      const labelMaterial = track(
+        new THREE.SpriteMaterial({ map: labelTexture, transparent: true, depthTest: false })
+      );
+      const label = new THREE.Sprite(labelMaterial);
+      label.scale.set(1.15, 0.36, 1);
+      group.add(label);
+
+      return { node, mesh, material, linkGeometry, label, labelCanvas, labelTexture };
     });
 
     const applyTheme = () => {
       coreMaterial.color.copy(readVarColor('--accent'));
       innerMaterial.color.copy(readVarColor('--text'));
       ringMaterial.color.copy(readVarColor('--border-strong'));
-      nodeMeshes.forEach(({ node, material }) => {
+      nodeMeshes.forEach(({ node, material, labelCanvas, labelTexture }) => {
         material.color.copy(readVarColor(node.colorVar));
+        const ctx = labelCanvas.getContext('2d');
+        if (ctx) {
+          const textColor = readVarColor('--text');
+          ctx.clearRect(0, 0, labelCanvas.width, labelCanvas.height);
+          ctx.font = '600 40px ui-monospace, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = `#${textColor.getHexString()}`;
+          ctx.fillText(node.label, labelCanvas.width / 2, labelCanvas.height / 2);
+          labelTexture.needsUpdate = true;
+        }
       });
     };
     applyTheme();
@@ -144,7 +167,7 @@ export const SystemScene = () => {
       if (!width || !height) return;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
-      camera.position.z = camera.aspect > 1.8 ? 7.3 : 9.2;
+      camera.position.z = camera.aspect > 1.8 ? 6.1 : 8.4;
       camera.updateProjectionMatrix();
     };
     resize();
@@ -202,7 +225,7 @@ export const SystemScene = () => {
         core.rotation.x += delta * 0.1;
         inner.rotation.y -= delta * 0.4;
       }
-      nodeMeshes.forEach(({ node, mesh, linkGeometry }) => {
+      nodeMeshes.forEach(({ node, mesh, linkGeometry, label }) => {
         const angle = node.phase + elapsed * node.speed;
         const local = new THREE.Vector3(
           Math.cos(angle) * node.radius,
@@ -211,6 +234,7 @@ export const SystemScene = () => {
         );
         local.applyEuler(new THREE.Euler(node.tilt, 0, 0));
         mesh.position.copy(local);
+        label.position.set(local.x, local.y + 0.34, local.z);
         const positions = linkGeometry.attributes.position as THREE.BufferAttribute;
         positions.setXYZ(1, local.x, local.y, local.z);
         positions.needsUpdate = true;
